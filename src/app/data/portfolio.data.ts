@@ -66,7 +66,7 @@ export const PROFILE = {
   linkedIn: 'https://www.linkedin.com/in/avinash-viswanathan-282b97184',
   github: '', // Add your GitHub profile URL to enable the button
   experienceYears: 7,
-  resumePath: '/Avinash_Viswanathan_Resume.pdf',
+  resumePath: './Avinash_Viswanathan_Resume.pdf',
   taglineRoles: [
     'Senior Frontend Developer',
     'Angular Specialist',
