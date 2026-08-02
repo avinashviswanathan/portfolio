@@ -16,11 +16,11 @@
     <div class="nav__actions">
       <button
         type="button"
-        class="icon-btn"
-        (click)="toggleTheme()"
+        class="icon-btn icon-btn--theme"
+        (click)="toggleTheme($event)"
         [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
       >
-        <mat-icon>{{ theme.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        <mat-icon aria-hidden="true">{{ theme.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
 
       <a class="btn btn-primary nav__cta" [href]="profile.resumePath" download>

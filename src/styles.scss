@@ -1,6 +1,7 @@
 @use './styles/tokens';
 @use '@angular/material' as mat;
 
+// Default Material tokens (dark). Our custom tokens drive the page chrome.
 html {
   @include mat.theme(
     (
@@ -16,6 +17,40 @@ html {
       density: 0,
     )
   );
+}
+
+// When light mode is active, swap Material system tokens too (mobile especially
+// respects --mat-sys-background / color-scheme from this layer).
+html[data-theme='light'] {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: (
+        plain-family: Manrope,
+        brand-family: Syne,
+      ),
+      density: 0,
+    )
+  );
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+html {
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
 }
 
 .reveal {

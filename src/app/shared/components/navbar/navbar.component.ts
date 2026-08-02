@@ -37,7 +37,9 @@ export class NavbarComponent {
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  toggleTheme(): void {
+  toggleTheme(event?: Event): void {
+    event?.preventDefault();
+    event?.stopPropagation();
     this.theme.toggle();
   }
 }

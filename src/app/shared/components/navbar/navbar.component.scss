@@ -81,8 +81,8 @@
 }
 
 .icon-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   border: 1px solid var(--glass-border);
   background: var(--glass);
@@ -90,13 +90,23 @@
   display: grid;
   place-items: center;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  z-index: 2;
   transition: border-color var(--transition), background var(--transition), transform var(--transition);
 }
 
-.icon-btn:hover {
+.icon-btn:hover,
+.icon-btn:active {
   border-color: var(--accent);
   background: var(--accent-subtle);
   transform: translateY(-1px);
+}
+
+.icon-btn--theme {
+  /* Keep theme control tappable above the mobile drawer */
+  z-index: 3;
 }
 
 .nav__cta {
@@ -121,13 +131,16 @@
     backdrop-filter: blur(18px);
     transform: translateY(-120%);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: transform var(--transition), opacity var(--transition);
+    z-index: 90;
+    transition: transform var(--transition), opacity var(--transition), visibility var(--transition);
   }
 
   .nav__links.is-open {
     transform: translateY(0);
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
 
@@ -142,5 +155,10 @@
 
   .nav__cta {
     display: none;
+  }
+
+  .nav__actions {
+    position: relative;
+    z-index: 110;
   }
 }

@@ -59,7 +59,7 @@ export interface CertificationItem {
 
 export const PROFILE = {
   name: 'Avinash Viswanathan',
-  shortName: 'Avinash',
+  shortName: 'Avinash Viswanathan',
   role: 'Senior Frontend Developer',
   location: 'Kannur, Kerala, India',
   email: 'avinashv2812@gmail.com',

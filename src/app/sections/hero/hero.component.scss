@@ -44,10 +44,19 @@
   font-size: clamp(2.6rem, 7vw, 5rem);
   max-width: 12ch;
   margin-bottom: 0.85rem;
-  background: linear-gradient(135deg, var(--text-primary) 40%, var(--accent-soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  // Solid color first — background-clip:text is unreliable on many mobile browsers
+  color: var(--text-primary);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  @media (min-width: 768px) {
+    .hero__name {
+      background: linear-gradient(135deg, var(--text-primary) 40%, var(--accent-soft));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }
 
 .hero__role {
