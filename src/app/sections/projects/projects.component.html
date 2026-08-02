@@ -1,0 +1,43 @@
+<section class="section projects" id="projects">
+  <div class="container">
+    <app-section-header
+      eyebrow="Projects"
+      title="Selected case studies"
+      subtitle="Confidential client work is presented as anonymized enterprise case studies focused on architecture and contribution."
+    />
+
+    <div class="projects__filters" role="toolbar" aria-label="Filter projects" appReveal>
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="projects__filter"
+          [class.is-active]="activeCategory() === category"
+          (click)="setCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <div class="projects__grid" appReveal>
+      @for (project of filtered(); track project.id) {
+        <article class="project-card glass-panel">
+          <div class="project-card__top">
+            <span class="tag">{{ project.category }}</span>
+            <mat-icon aria-hidden="true">arrow_outward</mat-icon>
+          </div>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.shortDescription }}</p>
+          <div class="project-card__tech">
+            @for (tech of project.technologies.slice(0, 4); track tech) {
+              <span class="tag">{{ tech }}</span>
+            }
+          </div>
+          <a class="project-card__link" [routerLink]="['/projects', project.id]">
+            View case study
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

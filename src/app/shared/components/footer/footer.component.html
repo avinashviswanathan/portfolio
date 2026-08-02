@@ -1,0 +1,14 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand">{{ profile.name }}</p>
+      <p class="footer__role">{{ profile.role }} · {{ profile.location }}</p>
+    </div>
+    <div class="footer__links">
+      <a [href]="'mailto:' + profile.email">Email</a>
+      <a [href]="profile.linkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a [href]="profile.resumePath" download>Resume</a>
+    </div>
+    <p class="footer__copy">© {{ year }} {{ profile.name }}. Built with Angular.</p>
+  </div>
+</footer>

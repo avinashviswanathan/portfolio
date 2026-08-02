@@ -1,0 +1,42 @@
+<header class="nav" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
+  <div class="container nav__inner">
+    <a class="nav__brand" routerLink="/" (click)="scrollTo('home')" aria-label="Go to home">
+      <span class="nav__mark" aria-hidden="true">AV</span>
+      <span class="nav__name">{{ profile.shortName }}</span>
+    </a>
+
+    <nav class="nav__links" [class.is-open]="menuOpen()" aria-label="Primary">
+      @for (link of links; track link.fragment) {
+        <button type="button" class="nav__link" (click)="scrollTo(link.fragment)">
+          {{ link.label }}
+        </button>
+      }
+    </nav>
+
+    <div class="nav__actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      >
+        <mat-icon>{{ theme.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <a class="btn btn-primary nav__cta" [href]="profile.resumePath" download>
+        Resume
+      </a>
+
+      <button
+        type="button"
+        class="icon-btn nav__burger"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-nav"
+        aria-label="Toggle menu"
+      >
+        <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+</header>

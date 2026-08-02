@@ -1,0 +1,19 @@
+<section class="section achievements" id="achievements">
+  <div class="container">
+    <app-section-header
+      eyebrow="Achievements"
+      title="Signals of senior ownership"
+      subtitle="Strengths that matter for Senior Frontend, Angular, Architecture, and Tech Lead roles."
+    />
+
+    <div class="achievements__grid" appReveal>
+      @for (item of achievements; track item.title) {
+        <article class="achievement-card glass-panel">
+          <mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

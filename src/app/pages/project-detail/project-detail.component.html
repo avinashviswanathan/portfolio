@@ -1,0 +1,79 @@
+<section class="project-detail">
+  <div class="container">
+    <a class="back-link" routerLink="/" fragment="projects">
+      <mat-icon>arrow_back</mat-icon>
+      Back to projects
+    </a>
+
+    @if (project) {
+      <header class="project-detail__header glass-panel">
+        <span class="tag">{{ project.category }}</span>
+        <h1>{{ project.title }}</h1>
+        <p>{{ project.shortDescription }}</p>
+        <div class="project-detail__tech">
+          @for (tech of project.technologies; track tech) {
+            <span class="tag">{{ tech }}</span>
+          }
+        </div>
+      </header>
+
+      <div class="project-detail__grid">
+        <article class="block glass-panel">
+          <h2>Overview</h2>
+          <p>{{ project.overview }}</p>
+        </article>
+        <article class="block glass-panel">
+          <h2>Problem</h2>
+          <p>{{ project.problem }}</p>
+        </article>
+        <article class="block glass-panel">
+          <h2>Solution</h2>
+          <p>{{ project.solution }}</p>
+        </article>
+        <article class="block glass-panel">
+          <h2>My Contributions</h2>
+          <ul>
+            @for (item of project.contributions; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+        <article class="block glass-panel">
+          <h2>Challenges</h2>
+          <ul>
+            @for (item of project.challenges; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+        <article class="block glass-panel">
+          <h2>Results</h2>
+          <ul>
+            @for (item of project.results; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      </div>
+
+      <div class="project-detail__cta glass-panel">
+        <h2>Discuss a similar initiative</h2>
+        <p>
+          Looking for Angular architecture, Micro Frontend delivery, or enterprise UI systems?
+        </p>
+        <div class="project-detail__actions">
+          <a class="btn btn-primary" [href]="'mailto:' + profile.email">Email me</a>
+          <a class="btn btn-ghost" [href]="profile.linkedIn" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    } @else {
+      <div class="project-detail__missing glass-panel">
+        <h1>Case study not found</h1>
+        <p>The requested project case study does not exist.</p>
+        <a class="btn btn-primary" routerLink="/" fragment="projects">Browse projects</a>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,55 @@
+<section class="hero" id="home">
+  <app-particles />
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <p class="hero__eyebrow">Available for senior frontend roles</p>
+
+    <h1 class="hero__name">{{ profile.name }}</h1>
+
+    <p class="hero__role" aria-live="polite">
+      <span class="hero__typed">{{ typedText() }}</span><span class="hero__cursor" aria-hidden="true"></span>
+    </p>
+
+    <p class="hero__summary">
+      Enterprise Angular developer specializing in Micro Frontends, scalable architecture,
+      and high-performance UI systems.
+    </p>
+
+    <div class="hero__meta">
+      <span><mat-icon>location_on</mat-icon>{{ profile.location }}</span>
+      <span><mat-icon>work_history</mat-icon>{{ profile.experienceYears }}+ years experience</span>
+    </div>
+
+    <div class="hero__actions">
+      <button type="button" class="btn btn-primary" (click)="scrollTo('projects')">
+        View Case Studies
+      </button>
+      <a class="btn btn-ghost" [href]="profile.resumePath" download>
+        <mat-icon>download</mat-icon>
+        Download Resume
+      </a>
+      <a class="btn btn-ghost" [href]="profile.linkedIn" target="_blank" rel="noopener noreferrer">
+        <mat-icon>link</mat-icon>
+        LinkedIn
+      </a>
+      @if (profile.github) {
+        <a class="btn btn-ghost" [href]="profile.github" target="_blank" rel="noopener noreferrer">
+          <mat-icon>code</mat-icon>
+          GitHub
+        </a>
+      }
+    </div>
+
+    <div class="hero__stats" #statsEl>
+      @for (stat of stats; track stat.label; let i = $index) {
+        <article class="hero__stat glass-panel">
+          <p class="hero__stat-value">
+            {{ animatedStats()[i] }}{{ stat.suffix }}
+          </p>
+          <p class="hero__stat-label">{{ stat.label }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

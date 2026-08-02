@@ -1,0 +1,93 @@
+<section class="section contact" id="contact">
+  <div class="container">
+    <app-section-header
+      eyebrow="Contact"
+      title="Let's build something durable"
+      subtitle="Open to Senior Frontend, Angular, Frontend Architect, UI Engineer, and Technical Lead opportunities."
+    />
+
+    <div class="contact__grid" appReveal>
+      <aside class="contact__info glass-panel">
+        <h3>Direct channels</h3>
+        <a class="contact__row" [href]="'mailto:' + profile.email">
+          <mat-icon>mail</mat-icon>
+          <span>
+            <strong>Email</strong>
+            <small>{{ profile.email }}</small>
+          </span>
+        </a>
+        <a class="contact__row" [href]="profile.linkedIn" target="_blank" rel="noopener noreferrer">
+          <mat-icon>link</mat-icon>
+          <span>
+            <strong>LinkedIn</strong>
+            <small>Connect professionally</small>
+          </span>
+        </a>
+        @if (profile.github) {
+          <a class="contact__row" [href]="profile.github" target="_blank" rel="noopener noreferrer">
+            <mat-icon>code</mat-icon>
+            <span>
+              <strong>GitHub</strong>
+              <small>View repositories</small>
+            </span>
+          </a>
+        }
+        <a class="contact__row" [href]="profile.resumePath" download>
+          <mat-icon>download</mat-icon>
+          <span>
+            <strong>Resume</strong>
+            <small>ATS-friendly download</small>
+          </span>
+        </a>
+        <p class="contact__note">
+          Based in {{ profile.location }}. Available for remote and hybrid opportunities.
+        </p>
+      </aside>
+
+      <form class="contact__form glass-panel" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="contact__field">
+          <label for="name">Name</label>
+          <input id="name" type="text" formControlName="name" autocomplete="name" />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <span class="contact__error">Please enter your name.</span>
+          }
+        </div>
+
+        <div class="contact__field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" autocomplete="email" />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <span class="contact__error">Enter a valid email address.</span>
+          }
+        </div>
+
+        <div class="contact__field">
+          <label for="subject">Subject</label>
+          <input id="subject" type="text" formControlName="subject" />
+          @if (form.controls.subject.touched && form.controls.subject.invalid) {
+            <span class="contact__error">Please add a subject.</span>
+          }
+        </div>
+
+        <div class="contact__field">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" formControlName="message"></textarea>
+          @if (form.controls.message.touched && form.controls.message.invalid) {
+            <span class="contact__error">Message should be at least 10 characters.</span>
+          }
+        </div>
+
+        <button class="btn btn-primary" type="submit" [disabled]="sending()">
+          {{ sending() ? 'Opening mail…' : 'Send message' }}
+        </button>
+
+        @if (submitted()) {
+          <p class="contact__success" role="status">
+            Your mail client should open with the message drafted. If it does not, email
+            {{ profile.email }} directly.
+          </p>
+        }
+      </form>
+    </div>
+  </div>
+</section>

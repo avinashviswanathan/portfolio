@@ -1,0 +1,36 @@
+<section class="section about" id="about">
+  <div class="container">
+    <app-section-header
+      eyebrow="About"
+      title="Enterprise frontend craftsmanship"
+      subtitle="Focused on Angular architecture, Micro Frontends, and production-ready delivery."
+    />
+
+    <div class="about__grid" appReveal>
+      <article class="about__card glass-panel">
+        @for (p of paragraphs; track p) {
+          <p>{{ p }}</p>
+        }
+      </article>
+
+      <aside class="about__facts">
+        <div class="about__fact glass-panel">
+          <span>Role</span>
+          <strong>{{ profile.role }}</strong>
+        </div>
+        <div class="about__fact glass-panel">
+          <span>Experience</span>
+          <strong>{{ profile.experienceYears }}+ years</strong>
+        </div>
+        <div class="about__fact glass-panel">
+          <span>Location</span>
+          <strong>{{ profile.location }}</strong>
+        </div>
+        <div class="about__fact glass-panel">
+          <span>Email</span>
+          <strong><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></strong>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

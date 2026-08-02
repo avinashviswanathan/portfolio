@@ -1,0 +1,48 @@
+<section class="section skills" id="skills">
+  <div class="container">
+    <app-section-header
+      eyebrow="Skills"
+      title="Technical capabilities"
+      subtitle="A practical stack centered on Angular, TypeScript, and scalable frontend architecture."
+    />
+
+    <div class="skills__layout" appReveal>
+      <div class="skills__tabs" role="tablist" aria-label="Skill categories">
+        @for (category of categories; track category.title) {
+          <button
+            type="button"
+            role="tab"
+            class="skills__tab"
+            [class.is-active]="active() === category.title"
+            [attr.aria-selected]="active() === category.title"
+            (click)="setActive(category.title)"
+          >
+            {{ category.title }}
+          </button>
+        }
+      </div>
+
+      <div class="skills__panel glass-panel" role="tabpanel">
+        <h3>{{ active() }}</h3>
+        <div class="skills__chips">
+          @for (skill of activeSkills; track skill) {
+            <button type="button" class="skills__chip">{{ skill }}</button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="skills__grid" appReveal>
+      @for (category of categories; track category.title) {
+        <article class="skills__card glass-panel stagger-item">
+          <h3>{{ category.title }}</h3>
+          <ul>
+            @for (skill of category.skills; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

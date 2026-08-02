@@ -1,0 +1,21 @@
+<section class="section services" id="services">
+  <div class="container">
+    <app-section-header
+      eyebrow="Services"
+      title="How I can help"
+      subtitle="Frontend leadership and hands-on delivery for Angular products and enterprise platforms."
+    />
+
+    <div class="services__grid" appReveal>
+      @for (service of services; track service.title) {
+        <article class="service-card glass-panel">
+          <div class="service-card__icon" aria-hidden="true">
+            <mat-icon>{{ service.icon }}</mat-icon>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

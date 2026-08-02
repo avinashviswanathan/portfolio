@@ -1,0 +1,37 @@
+<section class="section experience" id="experience">
+  <div class="container">
+    <app-section-header
+      eyebrow="Experience"
+      title="Career timeline"
+      subtitle="Enterprise delivery across frontend architecture, platform modules, and product engineering."
+    />
+
+    <ol class="timeline" appReveal>
+      @for (item of items; track item.company + item.role; let i = $index) {
+        <li class="timeline__item" [style.--delay]="i * 80 + 'ms'">
+          <div class="timeline__marker" aria-hidden="true"></div>
+          <article class="timeline__card glass-panel">
+            <div class="timeline__top">
+              <div>
+                <h3>{{ item.role }}</h3>
+                <p class="timeline__company">{{ item.company }}</p>
+              </div>
+              <span class="tag">{{ item.period }}</span>
+            </div>
+            <p class="timeline__summary">{{ item.summary }}</p>
+            <ul class="timeline__list">
+              @for (point of item.highlights; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+            <div class="timeline__tech">
+              @for (tech of item.tech; track tech) {
+                <span class="tag">{{ tech }}</span>
+              }
+            </div>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

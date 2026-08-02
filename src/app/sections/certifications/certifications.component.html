@@ -1,0 +1,39 @@
+<section class="section certifications" id="certifications">
+  <div class="container">
+    <app-section-header
+      eyebrow="Certifications"
+      title="Credentials"
+      subtitle="This section is ready for upcoming certifications and credentials."
+    />
+
+    <div class="certifications__wrap" appReveal>
+      @if (certifications.length) {
+        <div class="certifications__grid">
+          @for (cert of certifications; track cert.title) {
+            <article class="cert-card glass-panel">
+              <mat-icon aria-hidden="true">verified</mat-icon>
+              <div>
+                <h3>{{ cert.title }}</h3>
+                <p>{{ cert.issuer }}@if (cert.year) { · {{ cert.year }} }</p>
+                @if (cert.credentialUrl) {
+                  <a [href]="cert.credentialUrl" target="_blank" rel="noopener noreferrer">
+                    View credential
+                  </a>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="certifications__empty glass-panel">
+          <mat-icon aria-hidden="true">workspace_premium</mat-icon>
+          <h3>Certifications coming soon</h3>
+          <p>
+            This section is reserved for professional certifications and will be updated as new
+            credentials are completed.
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
